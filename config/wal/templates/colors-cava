@@ -1,15 +1,16 @@
 [color]
-foreground = {background}
+foreground = '{foreground}'
+background = '{background}'
 
 gradient = 1
-gradient_color_1 = {color1}
-gradient_color_2 = {color2}
-gradient_color_3 = {color3}
+gradient_color_1 = '{color1}'
+gradient_color_2 = '{color2}'
+gradient_color_3 = '{color3}'
 
 horizontal_gradient = 1
-horizontal_gradient_color_1 = '#07458e'
-horizontal_gradient_color_2 = '#acc7ff'
-horizontal_gradient_color_3 = '#d7e2ff'
-horizontal_gradient_color_4 = '#acc7ff'
-horizontal_gradient_color_5 = '#07458e'
+horizontal_gradient_color_1 = '{color1}'
+horizontal_gradient_color_2 = '{color2}'
+horizontal_gradient_color_3 = '{color3}' 
+horizontal_gradient_color_4 = '{color4}'
+horizontal_gradient_color_5 = '{color5}'
 
