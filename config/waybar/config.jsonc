@@ -4,7 +4,6 @@
 	"reload_style_on_change":true,
 	"modules-left":[
 		"sway/workspaces",
-		"sway/mode",
 		"sway/window"
 	],
 	"modules-center":[
@@ -16,9 +15,7 @@
 		"network",
 		"power-profiles-daemon",
 		"cpu",
-		"memory",
-		"keyboard-state",
-		"custom/power"
+		"memory"
 	],
 	"sway/mode": {
         	"format": "<span style=\"italic\">{}</span>"
@@ -44,11 +41,11 @@
 		"format-alt":"{:%Y-%m-%d}"
 	},
 	"cpu": {
-		"format":"󰍛{usage}%",
+		"format":"󰍛 {usage}%",
 		"tooltip":false
 	},
 	"memory":{
-		"format":"{percentage}%",
+		"format":" {percentage}%",
 		"on-click":"kitty -e btop",
 		"tooltip":false
 	},

@@ -18,8 +18,8 @@ set $scripts $HOME/.config/sway/scripts
 
 # ---------------- General settings ----------------
 # gaps require sway >= 1.9 (or the community "sway-gaps" fork)
-gaps inner 4
-gaps outer 2
+gaps inner 8
+gaps outer 8
 
 floating_modifier $mod
 default_floating_border pixel 10
@@ -35,7 +35,7 @@ for_window [app_id=".*"] border pixel 2
 # ---------------- Startup ----------------
 exec awww-daemon
 exec fcitx5 -d
-exec /home/zly/AppImages/DevSidecar-2.2.0-linux-x86_64.AppImage 
+exec dss start 
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec waybar -c /home/zly/.config/waybar/config.jsonc -s /home/zly/.config/waybar/style.css
 exec dunst
@@ -90,6 +90,7 @@ bindsym $mod+Shift+f fullscreen
 # $mod Ctrl+F  maximize (sway has no separate maximize; use fullscreen)
 bindsym $mod+Ctrl+f fullscreen
 # $mod Space  toggle floating
+bindsym $mod+Shift+p exec wlogout -b4
 bindsym $mod+space floating toggle
 # $mod Alt+Space  float all (no direct equivalent; toggles focus to floating)
 # $mod Shift+Return  dropdown terminal (Hyprland only)
@@ -149,7 +150,7 @@ bindsym $mod+w exec $scripts/ChangeWallpaper.sh
 # $mod Shift+Q  terminate process (use xkill-like: kill directly)
 # bindsym $mod+Shift+q exec $scripts/KillActiveProcess.sh
 # Ctrl+Alt+Delete  exit sway
-# [invalid] Ctrl+Alt+Delete -> swaymsg exit && ... (命令无效, @docmirror 未运行)
+bindsym Ctrl+Delete swaymsg exit
 # Ctrl+Alt+L  lock screen
 # [invalid] Ctrl+Alt+l -> $scripts/LockScreen.sh (hypr/scripts 已删除)
 # Ctrl+Alt+P  power menu
@@ -263,3 +264,4 @@ client.unfocused        #333333 #222222 #888888 #292d2e #222222
 client.urgent           #2f343a #900000 #ffffff #900000 #900000
 client.placeholder      #000000 #0c0c0c #ffffff #000000 #0c0c0c
 client.background       #ffffff
+corner_radius 16

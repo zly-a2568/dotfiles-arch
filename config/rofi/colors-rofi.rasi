@@ -1,1 +1,31 @@
-/home/zly/.cache/wal/colors-rofi-dark.rasi
+* {
+    /* 基础背景与前景 (base01 / base05) */
+    background: #121212;
+    foreground: #5c5c5c;
+    background-color: #121212;
+    border-color: #121212;
+
+    /* 活跃/正常/紧急状态 */
+    active-background: #252525;
+    active-foreground: @foreground;
+    normal-background: @background;
+    normal-foreground: @foreground;
+    urgent-background: #818181;
+    urgent-foreground: #121212;
+
+    /* 交替行 */
+    alternate-active-background: @background;
+    alternate-active-foreground: @foreground;
+    alternate-normal-background: @background;
+    alternate-normal-foreground: @foreground;
+    alternate-urgent-background: @background;
+    alternate-urgent-foreground: @foreground;
+
+    /* 选中状态 */
+    selected-active-background: #818181;
+    selected-active-foreground: #121212;
+    selected-normal-background: #121212;
+    selected-normal-foreground: @foreground;
+    selected-urgent-background: #818181;
+    selected-urgent-foreground: #121212;
+}

@@ -1,12 +1,10 @@
-@import "./colors-waybar.css";
-
 
 * {
     font-family: "JetBrains Mono NFP", monospace;
     font-size: 14px;
     font-weight: 500;
     border: none;
-    border-radius: 8px;
+    border-radius: 20px;
     min-height: 25px;
 }
 
@@ -20,6 +18,8 @@ window#waybar.hidden {
 
 /* ---- Generic module ---- */
 #clock,
+#custom-shojiwm-workspaces,
+#custom-shojiwm-window,
 #battery,
 #cpu,
 #memory,
@@ -40,18 +40,25 @@ window#waybar.hidden {
 #keyboard-state,
 #language {
     padding: 0 12px;
-    margin: 2px 0;
-    color: @foreground;
-    background: @background;
-    border:2px solid @color3;
+    margin: 3px 2px;
+    color: #000000;
+    background-color: #373737;
+    transition:background-color 0.25s ease;
 }
 
-.modules-left > widget:first-child > * {
+.modules-left{
     margin-left: 4px;
+    background-color: #4a4a4a;
 }
-.modules-right > widget:last-child > * {
+.modules-right{
     margin-right: 4px;
+    background-color: #4a4a4a;
 }
+.modules-center{
+    margin-right: 4px;
+    background-color: #4a4a4a;
+}
+
 
 /* Hover feedback */
 #clock:hover,
@@ -62,7 +69,8 @@ window#waybar.hidden {
 #power-profiles-daemon:hover,
 #custom-power:hover 
 {
-    background: @color4;
+    background: #6f6f6f;
+    color:#373737;
 }
 
 #power-profiles-daemon.performance
@@ -82,55 +90,52 @@ window#waybar.hidden {
 /* ---- Workspaces ---- */
 #workspaces {
     margin: 2px 4px;
-    background: @background;
-    border:2px solid @color3;
+    background: #373737;
 }
 
 #workspaces button {
-    padding: 0 4px;
-    margin: 0 2px;
-    color: #585b70;
+    padding: 0 8px;
+    margin: 0 0px;
+    color: #000000;
     background: transparent;
-    font-size: 14px;
-    transition: color 0.2s;
+    font-size: 16px;
+    transition: background-color 0.2s;
 }
 
 #workspaces button:hover {
-    color: #cdd6ff;
-    background:rgba(255,255,255,0.2);
+    color:#373737 ;
+    background-color:#6f6f6f;
 }
 
-#workspaces button.focused,
-#workspaces button.active {
-    color: @color4;
-}
 
-#workspaces button.urgent {
-    color: #f38ba8;
-}
 
 /* ---- Window title ---- */
 #window {
-    margin: 2px 6px;
-    padding: 0 10px;
-    color: @color3;
+    margin: 2px;
+    padding: 0 4px;
+    color: #000000;
 }
 
 /* ---- Tray ---- */
 /* GTK 托盘图标不垂直居中，用 margin-top 手动下推修正（偏上就加大正值） */
 #tray {
-    background: @background;
-    margin: 0 2px;
-    margin-top: 4px;
-    margin-bottom:4px;
+    background: #373737;
     padding: 0 6px;
 }
 
 #tray > widget {
-    margin-top: 0;
+    margin-top: 2px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background-color: #373737;
+    transition: background-color 0.25s ease;
+}
+#tray > widget:hover {
+    background-color:#6f6f6f;
 }
 
 #tray image {
+    padding: 0 4px;
     margin: 2px;
 }
 #tray > .passive {
@@ -140,23 +145,27 @@ window#waybar.hidden {
     -gtk-icon-effect: highlight;
 }
 
+menu {
+    padding: 0 12px;
+    margin: 3px 2px;
+    color: #6f6f6f;
+    background-color: #373737;
+
+}
+
+menu menuitem,menu menuitem:disabled {
+    padding: 0 4px;
+    margin: 3px 2px;
+    color: #6f6f6f;
+    background-color: transparent;
+    transition:background-color 0.25s ease;
+
+}
+
+menu menuitem:hover {
+    background: #6f6f6f;
+    color:#373737;
+
+}
 /* ---- Critical states ---- */
-@keyframes blink {
-    to { color: #f38ba8; }
-}
-#battery.critical:not(.charging) {
-    color: #f38ba8;
-    animation: blink 1s steps(2) infinite alternate;
-}
 
-#temperature.critical {
-    color: #f38ba8;
-}
-
-/* ---- Scratchpad ---- */
-#scratchpad {
-    background: rgba(255, 255, 255, 0.06);
-}
-#scratchpad.empty {
-    background: transparent;
-}

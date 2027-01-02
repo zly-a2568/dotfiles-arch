@@ -6,6 +6,8 @@
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
+//include "global-shader.kdl"
+include "animations.kdl"
 prefer-no-csd
 input {
     keyboard {
@@ -113,6 +115,7 @@ input {
 layout {
     // Set gaps around windows in logical pixels.
     gaps 12
+    main-axis "horizontal"
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -198,9 +201,9 @@ layout {
         // If you enable the border, you probably want to disable the focus ring.
         
 
-        width 1
+        width 2
         active-color "#ffc87f"
-        inactive-color "#505050"
+        inactive-color "#b6b6b6"
 
         // Color of the border around windows that request your attention.
         urgent-color "#9b0000"
@@ -261,6 +264,7 @@ layout {
         // top 64
         // bottom 64
     }
+    background-color "transparent"
 }
 
 // Add lines like this to spawn processes at startup.
@@ -271,7 +275,6 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-sh-at-startup "waybar -c /home/zly/.config/waybar/config-niri.jsonc"
 spawn-at-startup "awww-daemon"
-spawn-at-startup "/home/zly/AppImages/DevSidecar-2.2.0-linux-x86_64.AppImage"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1" 
 spawn-sh-at-startup "awww-daemon --namespace backdrop"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
@@ -298,63 +301,6 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
-
-// Animation settings.
-// The wiki explains how to configure individual animations:
-// https://niri-wm.github.io/niri/Configuration:-Animations
-animations {
-    // Uncomment to turn off all animations.
-    // off
-    slowdown 2.0
-
-    // Slow down all animations by this factor. Values below 1 speed them up instead.
-     workspace-switch {
-        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
-    }
-
-    window-open {
-        duration-ms 250
-        curve "ease-out-expo"
-    }
-
-    window-close {
-        duration-ms 250
-        curve "ease-out-cubic"
-    }
-
-    horizontal-view-movement {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-    }
-
-    window-movement {
-        spring damping-ratio=0.8 stiffness=800 epsilon=0.0001
-    }
-
-    window-resize {
-        spring damping-ratio=0.6 stiffness=800 epsilon=0.0001
-    }
-
-    config-notification-open-close {
-        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
-    }
-
-    exit-confirmation-open-close {
-        spring damping-ratio=0.6 stiffness=500 epsilon=0.01
-    }
-
-    screenshot-ui-open {
-        duration-ms 200
-        curve "ease-out-quad"
-    }
-
-    overview-open-close {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
-    }
-
-    recent-windows-close {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.001
-    }
-}
 
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
@@ -398,8 +344,9 @@ window-rule {
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 window-rule {
+    open-maximized false
     open-fullscreen false
-    geometry-corner-radius 6
+    geometry-corner-radius 20
     clip-to-geometry true
 }
 
@@ -418,16 +365,16 @@ binds {
    // shows a list of important hotkeys.
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+S { spawn-sh "/home/zly/.config/sway/scripts/Search.sh"; }
-    Mod+P { spawn-sh "cliphist list | rofi -dmenu -i | cliphist decode | wl-copy"; }
+    Mod+P { spawn-sh "/home/zly/.config/sway/scripts/ClipBoard.sh"; }
     Mod+W { spawn-sh "/home/zly/.config/sway/scripts/ChangeWallpaper.sh";}
-    Mod+E { spawn-sh " GDK_DPI_SCALE=0.9 nautilus --new-window";}
+    Mod+E { spawn-sh "nautilus --new-window";}
     Mod+Shift+P { spawn-sh "wlogout -b 4";}
+    // Mod+Shift+M { spawn-sh "/home/zly/.config/rofi/mpv_rofi.sh"; }
 
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -688,18 +635,51 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
 }
-
 layer-rule {
-    // 匹配我们为概览壁纸指定的命名空间
     match namespace="backdrop"
-    // 将其放置在概览背景里
     place-within-backdrop true
+}
+layer-rule {
+    match namespace="launcher"
+    shadow{
+      on 
+      softness 40
+      offset x=0 y=5
+    }
+}
+cursor {
+  xcursor-theme "Bibata-Modern-Classic"
+  xcursor-size 22
 }
 
 environment{
   QT_QPA_PLATFORM "wayland"
-  QT_QPA_PLATFORMTHEME "qt6ct"
+  QT_QPA_PLATFORMTHEME "qt5ct"
   GDK_BACKEND "wayland,x11"
   XCURSOR_SIZE "22"
   XCURSOR_THEME "Bibata-Modern-Classic"
+
+}
+global-shader {
+    // Activate the shader.
+    enable
+
+    // Inline GLSL source (mutually exclusive with path).
+
+
+    // Path to a .frag file on disk (mutually exclusive with source).
+    // path "/home/user/.config/niri/my-shader.frag"
+
+    // Shader API flavour: "niri" (default) or "hyprland".
+    mode "niri"
+
+    // Composite the cursor into niri_screen (forces a software cursor).
+    // reads-cursor
+
+    // Redraw scheduling: "auto" (default), "on-damage", or "continuous".
+    redraw "auto"
+
+    // For cursor-local effects: reshade/damage only a box of this radius (logical px)
+    // around the cursor, leaving the rest of the output scanout-eligible.
+    // cursor-radius 200
 }

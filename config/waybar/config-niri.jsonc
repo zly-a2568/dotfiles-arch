@@ -16,9 +16,7 @@
 		"network",
 		"power-profiles-daemon",
 		"cpu",
-		"memory",
-		"keyboard-state",
-		"custom/power"
+		"memory"
 	],
 	"niri/mode": {
         	"format": "<span style=\"italic\">{}</span>"
@@ -34,6 +32,10 @@
 			"default":"◇"	
 		}
 	},
+  "niri/window": {
+    "format":"desk:{}",
+    "show-empty":true
+  },
 	"tray": {
 		"icon-size":16
 		
@@ -48,7 +50,7 @@
 		"tooltip":false
 	},
 	"memory":{
-		"format":" {percentage}%",
+		"format":"{percentage}%",
 		"on-click":"kitty -e btop",
 		"tooltip":false
 	},
@@ -94,13 +96,7 @@
 			"locked": "",
 	            	"unlocked": ""
 		}
-	},
-	"custom/power":{
-		"format":"⏻",
-		"tooltip":false,
-		"on-click":"wlogout -b 4"
 	}
-
 
 
 

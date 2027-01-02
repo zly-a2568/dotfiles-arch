@@ -50,9 +50,14 @@ local menu = "fuzzel"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-  hl.exec_cmd(terminal)
   hl.exec_cmd("fcitx5 -d")
-  hl.exec_cmd("awww-daemon")
+  hl.exec_cmd("noctalia")
+  hl.exec_cmd("wl-paste --watch cliphist store")
+  --hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+  --hl.exec_cmd( "waybar -c /home/zly/.config/waybar/config-hypr.jsonc")
+  -- hl.exec_cmd("qs -c end4-pC")
+  --hl.exec_cmd("awww-daemon")
+  hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 22")
  end)
 
 
@@ -64,6 +69,7 @@ hl.on("hyprland.start", function ()
 
 hl.env("XCURSOR_SIZE", "22")
 hl.env("HYPRCURSOR_SIZE", "22")
+hl.env("QT_QPA_PLATFORMTHEME","qt5ct")
 
 
 -----------------------
@@ -80,10 +86,10 @@ hl.env("HYPRCURSOR_SIZE", "22")
 --   },
 -- })
 
--- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
+hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
 -- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
--- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
-
+hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
+hl.permission("^/usr/bin/noctalia$", "screencopy", "allow")
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -93,7 +99,7 @@ hl.env("HYPRCURSOR_SIZE", "22")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 5,
 
         border_size = 2,
 
@@ -112,22 +118,22 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 20,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+        inactive_opacity = 0.7,
 
         shadow = {
-            enabled      = true,
+            enabled      = false,
             range        = 4,
             render_power = 3,
             color        = 0xee1a1a1a,
         },
 
         blur = {
-            enabled   = true,
+            enabled   = false,
             size      = 3,
             passes    = 1,
             vibrancy  = 0.1696,
@@ -141,9 +147,10 @@ hl.config({
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
 hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
+hl.curve("easeInOutCubic", { type = "bezier", points = { {0.42, 0}, {0.0, 1.1}    } })
 hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
 hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
+hl.curve("spring",          { type = "bezier", points = { {0.22, 1.5},    {0.37, 0.98}     } })
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
 
 -- Default springs
@@ -151,20 +158,20 @@ hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, da
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
+hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, bezier = "spring" })
+hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  bezier = "spring",         style = "slide" })
+hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "spring",     style = "slide" })
 hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
 hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
+hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "quick",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 2.0, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 2.0, bezier = "easeInOutCubic", style = "slidevert" })
+hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 2.0, bezier = "easeInOutCubic", style = "slidevert" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
@@ -178,6 +185,11 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     border_size = 0,
 --     rounding    = 0,
 -- })
+hl.window_rule({
+  name = "float-pavucontrol",
+  match = { class= "org.pulseaudio.pavucontrol" },
+  float = true,
+})
 -- hl.window_rule({
 --     name  = "no-gaps-f1",
 --     match = { float = false, workspace = "f[1]" },
@@ -259,26 +271,37 @@ hl.device({
 ---------------------
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+local ipc = "noctalia msg "
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(ipc .. "session logout"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Space", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -i | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
 hl.bind(mainMod .. " + T", hl.dsp.layout("togglesplit"))    -- dwindle only
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("/home/zly/.config/sway/scripts/ChangeWallpaper.sh")) 
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("/home/zly/.config/sway/scripts/Search.sh")) 
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper")) 
+hl.bind("ALT + Tab",hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
+hl.bind("Print",hl.dsp.exec_cmd(ipc .. "screenshot-region"))
+hl.bind(mainMod .. "+ Tab",hl.dsp.exec_cmd(ipc .. "plugin maddingo/hypr-layout-switcher:poller all cycle"))
+
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + Ctrl + left",hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mainMod .. " + Ctrl + right",hl.dsp.window.swap({ direction = "right" }))
+hl.bind(mainMod .. " + Ctrl + up",hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mainMod .. " + Ctrl + down",hl.dsp.window.swap({ direction = "down" }))
+hl.bind(mainMod .. " + L",hl.dsp.exec_cmd(ipc .. "session lock"))
 
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({"activewindow","toggle","maximized",true}))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
@@ -294,6 +317,9 @@ end
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + J", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + K",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + Ctrl + J", hl.dsp.window.move({ workspace = "e+1" }))
+hl.bind(mainMod .. " + Ctrl + K",   hl.dsp.window.move({ workspace = "e-1" }))
+
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
@@ -363,3 +389,79 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+ if hl.plugin.hyprliquid then
+    hl.config(
+    {
+        plugin =
+        {
+            hyprliquid =
+            {
+                watch_system_color_scheme = true,
+                background_sharing = true
+            }
+        }
+    });
+
+    hl.window_rule(
+    {
+        name = "kitty",
+        match = { class = "kitty" },
+        border_size = 0,
+        no_blur = true,
+        no_shadow = true,
+        ["hyprliquid:rounding_lua"] = 32,
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:tint_color"] = "rgba(0x1a, 0x1b, 0x26, 0.5)",
+        ["hyprliquid:highlight_style"] = 2,
+        ["hyprliquid:glass_dispersion"] = true
+    });
+
+    hl.window_rule(
+    {
+        name = "zen-browser",
+        match = { class = "zen" },
+        ["hyprliquid:effect"] = "acrylic_thin",
+        ["hyprliquid:color_scheme"] = "follow_system"
+    });
+
+    hl.window_rule(
+    {
+        name = "vscode",
+        match = { class = "code" },
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:color_scheme"] = "dark"
+    });
+
+    hl.window_rule(
+    {
+        name = "dolphin",
+        match = { class = "org.kde.dolphin" },
+        ["hyprliquid:effect"] = "mica_alt",
+        ["hyprliquid:color_scheme"] = "light"
+    });
+
+    hl.layer_rule(
+    {
+        name = "waybar",
+        match = { namespace = "waybar" },
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:corner_radius"] = 16,
+        ["hyprliquid:highlight_style"] = 4,
+        ["hyprliquid:vdf_map_mode"] = 1,
+        ["hyprliquid:vdf_map_update_policy"] = "onchange"
+    });
+
+    hl.layer_rule(
+    {
+        name = "wlogout",
+        match = { namespace = "logout_dialog" },
+        blur = true,
+        ["hyprliquid:effect"] = "liquid_glass",
+        ["hyprliquid:corner_radius"] = 16,
+
+        ["hyprliquid:highlight_style"] = 4,
+        ["hyprliquid:vdf_map_mode"] = 2,
+        ["hyprliquid:vdf_map_update_policy"] = "once"
+    });
+end

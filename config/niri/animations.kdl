@@ -1,0 +1,68 @@
+animations {
+    // Uncomment to turn off all animations.
+    // off
+    window-resize {
+        custom-shader r"
+
+        vec4 resize_color(vec3 coords_curr_geo, vec3 size_curr_geo) {
+            vec3 coords_tex = niri_geo_to_tex_next * coords_curr_geo;
+            vec2 uv = coords_tex.st;
+        
+            float scale = 1.0-sin(niri_progress*3.1415926)*0.2;
+            uv = (uv - 0.5) * scale + 0.5;
+            return texture2D(niri_tex_next, uv);
+        }
+        "
+    }
+    slowdown 1.5
+
+    // Slow down all animations by this factor. Values below 1 speed them up instead.
+     workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 400
+        custom-shader path="./mac-genie.glsl"
+    }
+    window-close {
+        duration-ms 400
+        custom-shader path="./mac-genie.glsl"
+     }
+    
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-movement {
+
+        spring damping-ratio=0.6 stiffness=800 epsilon=0.0001
+    }
+
+//    window-resize {
+//        spring damping-ratio=0.6 stiffness=800 epsilon=0.0001
+//    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.6 stiffness=500 epsilon=0.01
+    }
+
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=0.8 stiffness=800 epsilon=0.0001
+    }
+
+    recent-windows-close {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.001
+    }
+}
+
+

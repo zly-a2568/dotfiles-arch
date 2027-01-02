@@ -1,1 +1,10 @@
-/home/zly/.cache/wal/colors-cava
+[color]
+foreground = '#e2e2e9'
+background = '#111318'
+
+gradient = 1
+gradient_color_1 = '#818181'
+gradient_color_2 = '#6f6f6f'
+gradient_color_3 = '#4a4a4a'
+
+horizontal_gradient = 0

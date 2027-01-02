@@ -59,7 +59,6 @@ mainbox {
     enabled:                    true;
     orientation:                vertical;
 	padding:					8px;
-    background-image:           url("~/.config/rofi/.current_wallpaper", width);
     children:                   [ "inputbar", "listbox" ];
     border-radius:              12px;
 }
@@ -129,7 +128,7 @@ mode-switcher{
 }
 
 button {
-    padding:                   2px 24px 2px 24px;
+    padding:                   2px 2px 2px 24px;
     border-radius:             12px;
     background-color:          @background;
     text-color:                inherit;
@@ -154,14 +153,14 @@ listview {
 	padding:					6px;
 	dynamic:                    true;
 	cycle:                      true;
-	scrollbar:                  false;
+	scrollbar:                  true;
 	layout:                     vertical;
 	reverse:                    false;
 	fixed-height:               true;
 	fixed-columns:              false;
 	background-color:           @background;
 	border-radius:   	        12px;
-	border:						0px;
+	border:						2px;
 }
 
 /* ---- Scrollbar ---- */
@@ -170,7 +169,7 @@ scrollbar {
   border-radius:				10px;
   background-color:				transparent;
   handle-color: 				@active;
-  handle-width: 				2px ;
+  handle-width: 				4px ;
   padding:      				0;
 }
 
@@ -200,10 +199,10 @@ element normal.active {
     text-color:                 inherit;
 }
 
-element-text selected,
+element-icon selected,
 element selected.normal {
     background-color:           @selected;
-    text-color:                 @background;
+    text-color:                 transparent;
 }
 
 element selected.urgent {
