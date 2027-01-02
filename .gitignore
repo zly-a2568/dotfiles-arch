@@ -1,0 +1,11 @@
+# logs / crash / backups
+*.log
+*crash*
+*.bak
+*.old
+*.swp
+*~
+
+# common cache/runtime dirs (if ever copied)
+**/cache/
+**/Cache/
